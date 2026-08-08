@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4b2857" />
+  <meta name="description" content="Orchidia Studio — Fashion design, brand creation, consultation and production in Dubai, UAE." />
+  <title>Orchidia Studio | أوركيديا ستوديو</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --violet:#4b2857;
+      --violet-deep:#38203f;
+      --lavender:#d9c3e5;
+      --lavender-soft:#f4eef8;
+      --ochre:#c5a371;
+      --sage:#b2c4b5;
+      --quartz:#8a817d;
+      --ink:#241f25;
+      --muted:#6f6871;
+      --white:#ffffff;
+      --border:rgba(75,40,87,.14);
+      --shadow:0 18px 50px rgba(56,32,63,.12);
+      --radius:28px;
+      --asset:"https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/";
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:#fff;
+      line-height:1.75;
+      overflow-x:hidden;
+    }
+    body[dir="ltr"]{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    section[id]{scroll-margin-top:82px}
+    .container{width:min(1180px,calc(100% - 32px));margin:auto}
+    .display{font-family:"Amiri","Times New Roman",serif}
+    body[dir="ltr"] .display{font-family:"Times New Roman","Amiri",serif}
+    .eyebrow{
+      color:var(--ochre);font-weight:700;font-size:.78rem;
+      letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;
+    }
+    .section-title{
+      color:var(--violet);font-size:clamp(2rem,4vw,3.6rem);
+      line-height:1.15;margin-bottom:16px;
+    }
+    .lead{color:var(--muted);font-size:1.05rem;max-width:760px}
+    .section-pad{padding:100px 0}
+
+    /* Header */
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(75,40,87,.09);
+    }
+    .nav{
+      height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:54px;width:auto}
+    .nav-links{display:flex;align-items:center;gap:6px;list-style:none}
+    .nav-links a{
+      padding:9px 12px;border-radius:999px;color:#514a53;font-size:.92rem;
+      transition:.2s ease;
+    }
+    .nav-links a:hover{background:var(--lavender-soft);color:var(--violet)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .lang-btn,.menu-btn{
+      border:1px solid var(--border);background:#fff;color:var(--violet);
+      border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:700;
+    }
+    .menu-btn{display:none;font-size:1.2rem;padding:7px 12px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:13px 22px;border-radius:999px;font-weight:700;transition:.25s ease;
+      border:1px solid transparent;cursor:pointer;
+    }
+    .btn-primary{
+      background:var(--violet);color:white;box-shadow:0 10px 26px rgba(75,40,87,.22)
+    }
+    .btn-primary:hover{background:var(--violet-deep);transform:translateY(-2px)}
+    .btn-outline{border-color:var(--violet);color:var(--violet);background:white}
+    .btn-outline:hover{background:var(--violet);color:white;transform:translateY(-2px)}
+
+    /* Hero */
+    .hero{
+      min-height:100svh;padding-top:76px;position:relative;display:grid;place-items:center;
+      overflow:hidden;background:
+        radial-gradient(circle at 15% 20%,rgba(217,195,229,.55),transparent 30%),
+        radial-gradient(circle at 85% 15%,rgba(197,163,113,.18),transparent 26%),
+        linear-gradient(180deg,#fff 0%,#fbf8fc 100%);
+    }
+    .hero-bg{
+      position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+      padding:92px 10px 10px;opacity:.47;filter:saturate(.9);
+      transform:rotate(-2deg) scale(1.06);
+    }
+    .hero-bg img{
+      width:100%;height:100%;object-fit:cover;border-radius:22px;
+      box-shadow:var(--shadow);
+    }
+    .hero-bg .col{display:grid;gap:10px}
+    .hero-bg .col:nth-child(odd){transform:translateY(60px)}
+    .hero:after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.72) 65%,#fff 100%);
+    }
+    .hero-card{
+      position:relative;z-index:3;width:min(760px,calc(100% - 32px));
+      margin-top:34px;background:rgba(255,255,255,.82);backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,.8);border-radius:36px;padding:40px;
+      text-align:center;box-shadow:0 30px 80px rgba(75,40,87,.18);
+    }
+    .hero-logo{height:92px;margin:0 auto 16px}
+    .hero h1{
+      color:var(--violet);font-size:clamp(2.2rem,5vw,4.6rem);
+      line-height:1.05;margin-bottom:18px;
+    }
+    .hero p{font-size:1.08rem;color:#5f5861;max-width:650px;margin:0 auto}
+    .pill-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 25px}
+    .pill{
+      padding:7px 12px;border-radius:999px;background:var(--lavender-soft);
+      color:var(--violet);border:1px solid var(--border);font-size:.86rem;font-weight:600;
+    }
+    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:54px;align-items:center}
+    .about-visual{position:relative}
+    .about-visual img.main{
+      width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:36px;box-shadow:var(--shadow)
+    }
+    .about-badge{
+      position:absolute;bottom:24px;inset-inline-start:-22px;background:white;padding:18px 20px;
+      border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--border);max-width:230px;
+    }
+    .about-badge strong{display:block;color:var(--violet);font-size:1.2rem}
+    .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .feature{
+      display:flex;gap:10px;align-items:center;padding:13px 14px;
+      background:var(--lavender-soft);border-radius:16px;color:var(--violet);font-weight:600
+    }
+    .feature:before{content:"✦";color:var(--ochre)}
+
+    /* Services */
+    .services{background:#fbf9fc}
+    .cards{
+      margin-top:42px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+    }
+    .card{
+      background:white;border:1px solid var(--border);border-radius:24px;padding:26px;
+      box-shadow:0 10px 28px rgba(56,32,63,.06);transition:.25s ease
+    }
+    .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .card-num{color:var(--ochre);font-weight:800;font-size:.86rem}
+    .card h3{color:var(--violet);font-size:1.45rem;margin:10px 0 6px}
+    .card .en{color:var(--quartz);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em}
+    .card p{color:var(--muted);margin:12px 0 16px}
+    .tags{display:flex;flex-wrap:wrap;gap:7px}
+    .tag{font-size:.76rem;padding:5px 9px;border-radius:999px;background:var(--lavender-soft);color:var(--violet)}
+
+    /* Process */
+    .process-wrap{
+      margin-top:48px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative
+    }
+    .step{
+      padding:24px 14px;text-align:center;border-radius:22px;border:1px solid var(--border);background:white;
+      position:relative;
+    }
+    .step-index{
+      width:42px;height:42px;display:grid;place-items:center;border-radius:50%;
+      background:var(--violet);color:#fff;margin:0 auto 12px;font-weight:800
+    }
+    .step h3{color:var(--violet);font-size:1.15rem}
+    .step small{color:var(--ochre);font-weight:700}
+    .step p{font-size:.88rem;color:var(--muted);margin-top:8px}
+
+    /* Portfolio */
+    .portfolio{background:var(--violet-deep);color:white}
+    .portfolio .section-title{color:white}
+    .portfolio .lead{color:rgba(255,255,255,.7)}
+    .gallery{
+      margin-top:42px;display:grid;grid-template-columns:repeat(4,1fr);
+      grid-auto-rows:260px;gap:12px
+    }
+    .gallery figure{
+      position:relative;overflow:hidden;border-radius:22px;background:#2d1a33;cursor:pointer
+    }
+    .gallery figure:nth-child(1),.gallery figure:nth-child(6){grid-row:span 2}
+    .gallery figure:nth-child(4),.gallery figure:nth-child(9){grid-column:span 2}
+    .gallery img{width:100%;height:100%;object-fit:cover;transition:.45s ease}
+    .gallery figure:hover img{transform:scale(1.055)}
+    .gallery figcaption{
+      position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;
+      background:linear-gradient(transparent,rgba(20,10,25,.86));
+      color:white;font-weight:700;font-size:.92rem
+    }
+    .portfolio-cta{text-align:center;margin-top:34px}
+    .portfolio .btn-outline{border-color:var(--lavender);color:white;background:transparent}
+    .portfolio .btn-outline:hover{background:white;color:var(--violet)}
+
+    /* Why */
+    .why-grid{
+      display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center
+    }
+    .why-photo{
+      min-height:520px;border-radius:34px;overflow:hidden;position:relative;box-shadow:var(--shadow)
+    }
+    .why-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .why-items{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+    .why-item{
+      padding:18px;border-radius:18px;border:1px solid var(--border);background:#fff;
+      display:flex;gap:12px;align-items:flex-start
+    }
+    .why-item b{color:var(--ochre);font-size:1.1rem}
+    .why-item span{color:var(--violet);font-weight:650}
+
+    /* FAQ */
+    .faq{background:#fbf9fc}
+    .faq-wrap{max-width:860px;margin:38px auto 0}
+    details{
+      background:white;border:1px solid var(--border);border-radius:18px;margin-bottom:12px;
+      padding:0 20px;box-shadow:0 6px 18px rgba(56,32,63,.04)
+    }
+    summary{
+      list-style:none;cursor:pointer;padding:20px 4px;color:var(--violet);font-weight:750;
+      display:flex;justify-content:space-between;gap:20px
+    }
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";font-size:1.35rem;color:var(--ochre)}
+    details[open] summary:after{content:"–"}
+    details p{padding:0 4px 20px;color:var(--muted)}
+
+    /* CTA */
+    .contact{
+      position:relative;overflow:hidden;background:var(--lavender-soft);text-align:center
+    }
+    .contact:before,.contact:after{
+      content:"";position:absolute;width:350px;height:350px;
+      background:url("https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/emblem.png") center/contain no-repeat;
+      opacity:.055;pointer-events:none
+    }
+    .contact:before{top:-130px;right:-100px}
+    .contact:after{bottom:-150px;left:-100px}
+    .contact-box{position:relative;z-index:1;max-width:850px;margin:auto}
+    .contact-logo{height:110px;margin:0 auto 20px}
+    .contact-meta{
+      margin:38px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+      background:white;border:1px solid var(--border);border-radius:26px;padding:18px;box-shadow:var(--shadow)
+    }
+    .meta{
+      padding:16px;border-radius:18px;background:#fff;text-align:start
+    }
+    .meta-label{font-size:.75rem;color:var(--quartz);text-transform:uppercase;letter-spacing:.08em}
+    .meta-value{color:var(--violet);font-weight:700;margin-top:3px}
+
+    footer{background:var(--violet-deep);color:white;padding:38px 0;text-align:center}
+    footer img{height:64px;margin:0 auto 13px;background:white;border-radius:15px;padding:7px}
+    footer p{color:var(--lavender)}
+    footer .small{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.52);font-size:.82rem}
+
+    /* Modal */
+    .modal{
+      position:fixed;inset:0;background:rgba(25,12,29,.94);z-index:2000;
+      display:none;align-items:center;justify-content:center;padding:24px
+    }
+    .modal.open{display:flex}
+    .modal-content{position:relative;width:min(920px,100%);max-height:90vh}
+    .modal img{max-height:82vh;width:100%;object-fit:contain;border-radius:20px}
+    .modal-close{
+      position:absolute;top:-14px;inset-inline-end:-14px;width:44px;height:44px;border-radius:50%;
+      border:0;background:white;color:var(--violet);font-size:1.5rem;cursor:pointer;box-shadow:var(--shadow)
+    }
+    .modal-caption{
+      position:absolute;bottom:14px;left:14px;right:14px;background:rgba(255,255,255,.9);
+      color:var(--violet);padding:12px 16px;border-radius:14px;text-align:center;font-weight:700
+    }
+
+    @media (max-width:980px){
+      .nav-links{display:none}
+      .menu-btn{display:inline-block}
+      .nav-links.open{
+        display:flex;position:absolute;top:76px;left:16px;right:16px;background:white;
+        padding:12px;flex-direction:column;align-items:stretch;border:1px solid var(--border);
+        border-radius:20px;box-shadow:var(--shadow)
+      }
+      .nav-links.open a{display:block;text-align:center}
+      .about-grid,.why-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .process-wrap{grid-template-columns:repeat(3,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .gallery figure:nth-child(n){grid-column:span 1}
+      .gallery figure:nth-child(1),.gallery figure:nth-child(6){grid-row:span 2}
+      .why-photo{min-height:460px}
+    }
+    @media (max-width:640px){
+      .container{width:min(100% - 22px,1180px)}
+      .section-pad{padding:74px 0}
+      .brand img{height:46px}
+      .nav-actions .btn-primary{display:none}
+      .hero-card{padding:28px 20px;border-radius:28px}
+      .hero-logo{height:76px}
+      .hero-bg{grid-template-columns:repeat(3,1fr)}
+      .hero-bg .col:nth-child(n+4){display:none}
+      .cards{grid-template-columns:1fr}
+      .process-wrap{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:1fr;grid-auto-rows:340px}
+      .gallery figure:nth-child(n){grid-row:span 1}
+      .feature-list,.why-items,.contact-meta{grid-template-columns:1fr}
+      .why-photo{min-height:380px}
+      .about-badge{inset-inline-start:12px;bottom:12px}
+    }
+  </style>
+</head>
+
+<body dir="rtl">
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Orchidia Studio">
+      <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/logo.png" alt="Orchidia Studio">
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+      <li><a href="#about" data-ar="من نحن" data-en="About">من نحن</a></li>
+      <li><a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a></li>
+      <li><a href="#process" data-ar="منهجيتنا" data-en="Process">منهجيتنا</a></li>
+      <li><a href="#portfolio" data-ar="أعمالنا" data-en="Portfolio">أعمالنا</a></li>
+      <li><a href="#faq" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a></li>
+      <li><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+      <a class="btn btn-primary" href="https://www.instagram.com/orchidia.studio/" target="_blank" rel="noopener"
+         data-ar="احجز استشارتك" data-en="Book a Consultation">احجز استشارتك</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="col">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/portfolio-purple-couture.jpg" alt="">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-white-abaya.jpg" alt="">
+      </div>
+      <div class="col">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/portfolio-grey-abaya.jpg" alt="">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-lavender-jalabiya.jpg" alt="">
+      </div>
+      <div class="col">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/portfolio-black-abayas.jpg" alt="">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-kids-couture.jpg" alt="">
+      </div>
+      <div class="col">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/portfolio-atelier.jpg" alt="">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-mukhawar.jpg" alt="">
+      </div>
+      <div class="col">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-violet-gown.jpg" alt="">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-embroidery.jpg" alt="">
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img class="hero-logo" src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/logo.png" alt="Orchidia Studio">
+      <div class="eyebrow" data-ar="استوديو أزياء • دبي" data-en="Fashion Studio • Dubai">استوديو أزياء • دبي</div>
+      <h1 class="display" data-ar="نحوّل فكرتك إلى علامة أزياء متكاملة." data-en="We turn your idea into a complete fashion brand.">نحوّل فكرتك إلى علامة أزياء متكاملة.</h1>
+      <p data-ar="في أوركيديا ستوديو نساعد رواد الأعمال والمصممين على إطلاق علامات أزياء احترافية من الفكرة الأولى وحتى المنتج النهائي."
+         data-en="At Orchidia Studio, we help entrepreneurs and designers launch professional fashion brands from the first idea to the final product.">
+        في أوركيديا ستوديو نساعد رواد الأعمال والمصممين على إطلاق علامات أزياء احترافية من الفكرة الأولى وحتى المنتج النهائي.
+      </p>
+      <div class="pill-row">
+        <span class="pill" data-ar="تصميم الأزياء" data-en="Fashion Design">تصميم الأزياء</span>
+        <span class="pill" data-ar="تأسيس البراند" data-en="Brand Creation">تأسيس البراند</span>
+        <span class="pill" data-ar="تطوير الهوية" data-en="Brand Identity">تطوير الهوية</span>
+        <span class="pill" data-ar="الاستشارات" data-en="Consultation">الاستشارات</span>
+        <span class="pill" data-ar="الإنتاج والتصنيع" data-en="Production">الإنتاج والتصنيع</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary" data-ar="ابدأ مشروعك اليوم" data-en="Start Your Project">ابدأ مشروعك اليوم</a>
+        <a href="#portfolio" class="btn btn-outline" data-ar="استكشف أعمالنا" data-en="Explore Our Work">استكشف أعمالنا</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <img class="main" src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/portfolio-atelier.jpg" alt="Orchidia Studio atelier">
+        <div class="about-badge">
+          <strong data-ar="من الفكرة إلى الإطلاق" data-en="From idea to launch">من الفكرة إلى الإطلاق</strong>
+          <span data-ar="رحلة متكاملة لبناء علامتك." data-en="A complete journey to build your brand.">رحلة متكاملة لبناء علامتك.</span>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" data-ar="من نحن" data-en="About Us">من نحن</div>
+        <h2 class="section-title display" data-ar="استوديو متخصص في تصميم الأزياء وتأسيس العلامات التجارية في الخليج"
+            data-en="A specialist studio for fashion design and brand creation in the Gulf">
+          استوديو متخصص في تصميم الأزياء وتأسيس العلامات التجارية في الخليج
+        </h2>
+        <p class="lead" data-ar="أوركيديا ستوديو هو استوديو بوتيك متخصص في تصميم الأزياء وتأسيس علامات الأزياء الفاخرة في دول مجلس التعاون الخليجي. نرافقك من أول فكرة حتى إطلاق البراند — بمعايير تصميم راقية وفهم عميق للسوق الخليجي."
+           data-en="Orchidia Studio is a boutique fashion design and luxury brand creation studio serving the GCC. We guide you from the first idea through brand launch, with refined design standards and a strong understanding of the Gulf market.">
+          أوركيديا ستوديو هو استوديو بوتيك متخصص في تصميم الأزياء وتأسيس علامات الأزياء الفاخرة في دول مجلس التعاون الخليجي. نرافقك من أول فكرة حتى إطلاق البراند — بمعايير تصميم راقية وفهم عميق للسوق الخليجي.
+        </p>
+        <div class="feature-list">
+          <div class="feature" data-ar="تصميم الهوية" data-en="Brand Identity">تصميم الهوية</div>
+          <div class="feature" data-ar="تصميم المجموعات" data-en="Collection Design">تصميم المجموعات</div>
+          <div class="feature" data-ar="تطوير المنتجات" data-en="Product Development">تطوير المنتجات</div>
+          <div class="feature" data-ar="اختيار الأقمشة" data-en="Fabric Selection">اختيار الأقمشة</div>
+          <div class="feature" data-ar="التصنيع" data-en="Manufacturing">التصنيع</div>
+          <div class="feature" data-ar="إطلاق البراند" data-en="Brand Launch">إطلاق البراند</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services section-pad" id="services">
+    <div class="container">
+      <div class="eyebrow" data-ar="خدماتنا" data-en="Our Services">خدماتنا</div>
+      <h2 class="section-title display" data-ar="كل ما تحتاجه علامتك — تحت سقف واحد" data-en="Everything your brand needs — under one roof">كل ما تحتاجه علامتك — تحت سقف واحد</h2>
+      <p class="lead" data-ar="من الفكرة إلى الإطلاق، نقدم منظومة خدمات متكاملة لبناء علامة أزياء احترافية."
+         data-en="From concept to launch, we provide an integrated service system to build a professional fashion brand.">
+        من الفكرة إلى الإطلاق، نقدم منظومة خدمات متكاملة لبناء علامة أزياء احترافية.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-num">01</div><h3 data-ar="تأسيس العلامة التجارية" data-en="Brand Creation">تأسيس العلامة التجارية</h3>
+          <div class="en">Brand Creation</div>
+          <p data-ar="تأسيس علامة أزياء كاملة — من الفكرة إلى الإطلاق." data-en="Build a complete fashion brand from concept to launch.">تأسيس علامة أزياء كاملة — من الفكرة إلى الإطلاق.</p>
+          <div class="tags"><span class="tag" data-ar="استراتيجية البراند" data-en="Strategy">استراتيجية البراند</span><span class="tag" data-ar="الهوية" data-en="Identity">الهوية</span><span class="tag" data-ar="الإطلاق" data-en="Launch">الإطلاق</span></div>
+        </article>
+        <article class="card">
+          <div class="card-num">02</div><h3 data-ar="تصميم العبايات" data-en="Abaya Design">تصميم العبايات</h3>
+          <div class="en">Abaya Design</div>
+          <p data-ar="تصميم وتطوير براند عبايات فاخر بمجموعات راقية." data-en="Design and develop a premium abaya brand with refined collections.">تصميم وتطوير براند عبايات فاخر بمجموعات راقية.</p>
+          <div class="tags"><span class="tag" data-ar="مجموعات فاخرة" data-en="Luxury Collections">مجموعات فاخرة</span><span class="tag" data-ar="أقمشة مميزة" data-en="Premium Fabrics">أقمشة مميزة</span></div>
+        </article>
+        <article class="card">
+          <div class="card-num">03</div><h3 data-ar="المخاوير والجلابيات" data-en="Mukhawar & Jalabiya">المخاوير والجلابيات</h3>
+          <div class="en">Mukhawar & Jalabiya</div>
+          <p data-ar="تصميم أزياء تقليدية بلمسة عصرية فاخرة." data-en="Traditional fashion design with a refined contemporary touch.">تصميم أزياء تقليدية بلمسة عصرية فاخرة.</p>
+          <div class="tags"><span class="tag" data-ar="تراث بلمسة عصرية" data-en="Modern Heritage">تراث بلمسة عصرية</span><span class="tag" data-ar="اختيار الأقمشة" data-en="Fabric Selection">اختيار الأقمشة</span></div>
+        </article>
+        <article class="card">
+          <div class="card-num">04</div><h3 data-ar="أزياء الأطفال" data-en="Kids Fashion">أزياء الأطفال</h3>
+          <div class="en">Kids Fashion</div>
+          <p data-ar="تصميم براند ملابس أطفال بمجموعات إبداعية مميزة." data-en="Create distinctive kidswear brands with creative collections.">تصميم براند ملابس أطفال بمجموعات إبداعية مميزة.</p>
+          <div class="tags"><span class="tag" data-ar="مجموعات إبداعية" data-en="Creative Collections">مجموعات إبداعية</span><span class="tag" data-ar="خياطة راقية" data-en="Fine Tailoring">خياطة راقية</span></div>
+        </article>
+        <article class="card">
+          <div class="card-num">05</div><h3 data-ar="استشارات الأزياء" data-en="Fashion Consultation">استشارات الأزياء</h3>
+          <div class="en">Fashion Consultation</div>
+          <p data-ar="استراتيجية العمل، التسعير، وتخطيط المجموعات." data-en="Business strategy, pricing and collection planning.">استراتيجية العمل، التسعير، وتخطيط المجموعات.</p>
+          <div class="tags"><span class="tag" data-ar="استراتيجية العمل" data-en="Business Strategy">استراتيجية العمل</span><span class="tag" data-ar="التسعير" data-en="Pricing">التسعير</span><span class="tag" data-ar="تخطيط المجموعات" data-en="Collection Planning">تخطيط المجموعات</span></div>
+        </article>
+        <article class="card">
+          <div class="card-num">06</div><h3 data-ar="الإنتاج والتصنيع" data-en="Production">الإنتاج والتصنيع</h3>
+          <div class="en">Production</div>
+          <p data-ar="صناعة الباترون، إنتاج العينات، مراقبة الجودة، والتنسيق مع المصانع." data-en="Pattern making, sampling, quality control and factory coordination.">صناعة الباترون، إنتاج العينات، مراقبة الجودة، والتنسيق مع المصانع.</p>
+          <div class="tags"><span class="tag" data-ar="الباترون" data-en="Patterns">الباترون</span><span class="tag" data-ar="العينات" data-en="Samples">العينات</span><span class="tag" data-ar="مراقبة الجودة" data-en="Quality Control">مراقبة الجودة</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" id="process">
+    <div class="container">
+      <div class="eyebrow" data-ar="منهجيتنا" data-en="Our Process">منهجيتنا</div>
+      <h2 class="section-title display" data-ar="رحلة علامتك في ست خطوات" data-en="Your brand journey in six steps">رحلة علامتك في ست خطوات</h2>
+      <div class="process-wrap">
+        <div class="step"><div class="step-index">1</div><h3 data-ar="الفكرة" data-en="Idea">الفكرة</h3><small>Idea</small><p data-ar="نناقش فكرتك وطموحك" data-en="We discuss your vision and ambition">نناقش فكرتك وطموحك</p></div>
+        <div class="step"><div class="step-index">2</div><h3 data-ar="الدراسة" data-en="Research">الدراسة</h3><small>Research</small><p data-ar="دراسة السوق والجمهور" data-en="Market and audience research">دراسة السوق والجمهور</p></div>
+        <div class="step"><div class="step-index">3</div><h3 data-ar="التصميم" data-en="Design">التصميم</h3><small>Design</small><p data-ar="تصميم المجموعة والهوية" data-en="Collection and identity design">تصميم المجموعة والهوية</p></div>
+        <div class="step"><div class="step-index">4</div><h3 data-ar="العينات" data-en="Sampling">العينات</h3><small>Sampling</small><p data-ar="إنتاج العينات الأولى" data-en="Produce the first samples">إنتاج العينات الأولى</p></div>
+        <div class="step"><div class="step-index">5</div><h3 data-ar="التصنيع" data-en="Production">التصنيع</h3><small>Production</small><p data-ar="الإنتاج بمعايير الجودة" data-en="Production to quality standards">الإنتاج بمعايير الجودة</p></div>
+        <div class="step"><div class="step-index">6</div><h3 data-ar="الإطلاق" data-en="Launch">الإطلاق</h3><small>Launch</small><p data-ar="إطلاق العلامة التجارية" data-en="Launch the fashion brand">إطلاق العلامة التجارية</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio section-pad" id="portfolio">
+    <div class="container">
+      <div class="eyebrow" data-ar="أعمالنا" data-en="Portfolio">أعمالنا</div>
+      <h2 class="section-title display" data-ar="مختارات من عالم أوركيديا" data-en="Selected work from the world of Orchidia">مختارات من عالم أوركيديا</h2>
+      <p class="lead" data-ar="مجموعات فاخرة صممت بعناية — من العبايات الراقية إلى أزياء السهرة وأزياء الأطفال."
+         data-en="Carefully developed luxury collections — from refined abayas to evening wear and kids fashion.">
+        مجموعات فاخرة صممت بعناية — من العبايات الراقية إلى أزياء السهرة وأزياء الأطفال.
+      </p>
+
+      <div class="gallery" id="gallery">
+        <figure data-title-ar="مجموعة السهرة البنفسجية" data-title-en="Purple Evening Collection"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/portfolio-purple-couture.jpg" alt="Purple Evening Collection"><figcaption data-ar="أزياء سهرة" data-en="Evening Wear">أزياء سهرة</figcaption></figure>
+        <figure data-title-ar="مجموعة العبايات الرمادية" data-title-en="Grey Abaya Collection"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/portfolio-grey-abaya.jpg" alt="Grey Abaya Collection"><figcaption data-ar="عبايات فاخرة" data-en="Luxury Abayas">عبايات فاخرة</figcaption></figure>
+        <figure data-title-ar="مجموعة الأسود والرمادي" data-title-en="Black & Grey Collection"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/portfolio-black-abayas.jpg" alt="Black & Grey Collection"><figcaption data-ar="عبايات فاخرة" data-en="Luxury Abayas">عبايات فاخرة</figcaption></figure>
+        <figure data-title-ar="داخل الاستوديو" data-title-en="Inside the Studio"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/portfolio-atelier.jpg" alt="Inside the Studio"><figcaption data-ar="المشغل" data-en="Atelier">المشغل</figcaption></figure>
+        <figure data-title-ar="العباية البيضاء الحريرية" data-title-en="White Silk Abaya"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-white-abaya.jpg" alt="White Silk Abaya"><figcaption data-ar="عبايات فاخرة" data-en="Luxury Abayas">عبايات فاخرة</figcaption></figure>
+        <figure data-title-ar="جلابية اللافندر الحريرية" data-title-en="Lavender Silk Jalabiya"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-lavender-jalabiya.jpg" alt="Lavender Silk Jalabiya"><figcaption data-ar="جلابيات" data-en="Jalabiya">جلابيات</figcaption></figure>
+        <figure data-title-ar="المخور الزهري" data-title-en="Floral Mukhawar"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-mukhawar.jpg" alt="Floral Mukhawar"><figcaption data-ar="مخاوير" data-en="Mukhawar">مخاوير</figcaption></figure>
+        <figure data-title-ar="كوتور الأطفال" data-title-en="Little Couture"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-kids-couture.jpg" alt="Kids Couture"><figcaption data-ar="أزياء أطفال" data-en="Kids Fashion">أزياء أطفال</figcaption></figure>
+        <figure data-title-ar="مكتبة الأقمشة" data-title-en="Silk & Chiffon Library"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-fabrics.jpg" alt="Fabrics"><figcaption data-ar="الأقمشة" data-en="Fabrics">الأقمشة</figcaption></figure>
+        <figure data-title-ar="اسكتشات المجموعة" data-title-en="Collection Sketches"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-sketches.jpg" alt="Fashion Sketches"><figcaption data-ar="التصميم" data-en="Design">التصميم</figcaption></figure>
+        <figure data-title-ar="التطريز اليدوي" data-title-en="Hand Embroidery"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-embroidery.jpg" alt="Embroidery"><figcaption data-ar="الحرفية" data-en="Craftsmanship">الحرفية</figcaption></figure>
+        <figure data-title-ar="فستان الكاب البنفسجي" data-title-en="Violet Cape Gown"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-violet-gown.jpg" alt="Violet Cape Gown"><figcaption data-ar="أزياء سهرة" data-en="Evening Wear">أزياء سهرة</figcaption></figure>
+        <figure data-title-ar="تفاصيل الكم الكريستالي" data-title-en="Crystal Sleeve Detail"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-black-detail.jpg" alt="Crystal Sleeve Detail"><figcaption data-ar="الحرفية" data-en="Craftsmanship">الحرفية</figcaption></figure>
+        <figure data-title-ar="تجربة البوتيك" data-title-en="Retail Experience"><img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-boutique.jpg" alt="Boutique"><figcaption data-ar="البوتيك" data-en="Boutique">البوتيك</figcaption></figure>
+      </div>
+
+      <div class="portfolio-cta">
+        <a class="btn btn-outline" href="https://www.instagram.com/orchidia.studio/" target="_blank" rel="noopener"
+           data-ar="شاهد المزيد على إنستغرام" data-en="See More on Instagram">شاهد المزيد على إنستغرام</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" id="why">
+    <div class="container why-grid">
+      <div class="why-photo">
+        <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/gallery-boutique.jpg" alt="Orchidia Studio boutique experience">
+      </div>
+      <div>
+        <div class="eyebrow" data-ar="لماذا أوركيديا؟" data-en="Why Orchidia?">لماذا أوركيديا؟</div>
+        <h2 class="section-title display" data-ar="خبرة فاخرة تستحقها علامتك" data-en="The premium expertise your brand deserves">خبرة فاخرة تستحقها علامتك</h2>
+        <div class="why-items">
+          <div class="why-item"><b>✦</b><span data-ar="خبرة مميزة في عالم الأزياء" data-en="Distinctive fashion expertise">خبرة مميزة في عالم الأزياء</span></div>
+          <div class="why-item"><b>✦</b><span data-ar="معايير تصميم فاخرة" data-en="Premium design standards">معايير تصميم فاخرة</span></div>
+          <div class="why-item"><b>✦</b><span data-ar="فهم عميق للسوق الخليجي" data-en="Deep understanding of the GCC market">فهم عميق للسوق الخليجي</span></div>
+          <div class="why-item"><b>✦</b><span data-ar="إخراج إبداعي متكامل" data-en="Integrated creative direction">إخراج إبداعي متكامل</span></div>
+          <div class="why-item"><b>✦</b><span data-ar="إرشاد في التصنيع" data-en="Manufacturing guidance">إرشاد في التصنيع</span></div>
+          <div class="why-item"><b>✦</b><span data-ar="خدمة شاملة من البداية للنهاية" data-en="End-to-end service">خدمة شاملة من البداية للنهاية</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq section-pad" id="faq">
+    <div class="container">
+      <div style="text-align:center">
+        <div class="eyebrow" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</div>
+        <h2 class="section-title display" data-ar="كل ما تود معرفته" data-en="Everything you may want to know">كل ما تود معرفته</h2>
+      </div>
+
+      <div class="faq-wrap">
+        <details>
+          <summary data-ar="كم يستغرق تنفيذ المشروع؟" data-en="How long does a project take?">كم يستغرق تنفيذ المشروع؟</summary>
+          <p data-ar="تعتمد المدة على نطاق المشروع. نحدد جدولاً زمنياً واضحاً بعد الاستشارة الأولى ونمشي معك خطوة بخطوة."
+             data-en="Timing depends on project scope. After the first consultation, we define a clear timeline and guide you through each stage.">
+            تعتمد المدة على نطاق المشروع. نحدد جدولاً زمنياً واضحاً بعد الاستشارة الأولى ونمشي معك خطوة بخطوة.
+          </p>
+        </details>
+        <details>
+          <summary data-ar="هل تساعدون في التصنيع؟" data-en="Do you support manufacturing?">هل تساعدون في التصنيع؟</summary>
+          <p data-ar="نعم، نقدم دعماً للإنتاج يشمل صناعة الباترون، العينات، مراقبة الجودة والتنسيق مع المصانع."
+             data-en="Yes. Production support includes pattern making, sampling, quality control and factory coordination.">
+            نعم، نقدم دعماً للإنتاج يشمل صناعة الباترون، العينات، مراقبة الجودة والتنسيق مع المصانع.
+          </p>
+        </details>
+        <details>
+          <summary data-ar="هل يمكنكم بناء علامتي من الصفر؟" data-en="Can you build my brand from scratch?">هل يمكنكم بناء علامتي من الصفر؟</summary>
+          <p data-ar="بالتأكيد. نرافقك من استراتيجية البراند والهوية إلى تصميم المجموعة والتصنيع ثم الإطلاق."
+             data-en="Absolutely. We guide you from brand strategy and identity to collection design, production and launch.">
+            بالتأكيد. نرافقك من استراتيجية البراند والهوية إلى تصميم المجموعة والتصنيع ثم الإطلاق.
+          </p>
+        </details>
+        <details>
+          <summary data-ar="هل يمكنني طلب خدمات التصميم فقط؟" data-en="Can I request design services only?">هل يمكنني طلب خدمات التصميم فقط؟</summary>
+          <p data-ar="نعم، خدماتنا مرنة ويمكن اختيار خدمة منفردة أو باقة متكاملة حسب احتياج المشروع."
+             data-en="Yes. Our services are flexible, so you can choose one service or an integrated package according to your needs.">
+            نعم، خدماتنا مرنة ويمكن اختيار خدمة منفردة أو باقة متكاملة حسب احتياج المشروع.
+          </p>
+        </details>
+        <details>
+          <summary data-ar="هل تساعدون في الشعار والهوية البصرية؟" data-en="Do you help with logos and visual identity?">هل تساعدون في الشعار والهوية البصرية؟</summary>
+          <p data-ar="نعم، تطوير الهوية جزء أساسي من خدماتنا لنعكس شخصية البراند بشكل متكامل."
+             data-en="Yes. Identity development is a core part of our service so the brand is expressed consistently and professionally.">
+            نعم، تطوير الهوية جزء أساسي من خدماتنا لنعكس شخصية البراند بشكل متكامل.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact section-pad" id="contact">
+    <div class="container contact-box">
+      <img class="contact-logo" src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/logo.png" alt="Orchidia Studio">
+      <div class="eyebrow" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</div>
+      <h2 class="section-title display" data-ar="جاهزة لبدء علامتك في عالم الأزياء؟" data-en="Ready to start your fashion brand?">جاهزة لبدء علامتك في عالم الأزياء؟</h2>
+      <p class="lead" style="margin:auto" data-ar="احجز استشارتك اليوم ودعنا نحوّل فكرتك إلى علامة فاخرة."
+         data-en="Book your consultation today and let us turn your idea into a premium fashion brand.">
+        احجز استشارتك اليوم ودعنا نحوّل فكرتك إلى علامة فاخرة.
+      </p>
+      <div style="margin-top:26px">
+        <a class="btn btn-primary" href="https://www.instagram.com/orchidia.studio/" target="_blank" rel="noopener"
+           data-ar="ابدأ رحلتك على إنستغرام" data-en="Start Your Journey on Instagram">ابدأ رحلتك على إنستغرام</a>
+      </div>
+
+      <div class="contact-meta">
+        <a class="meta" href="https://www.instagram.com/orchidia.studio/" target="_blank" rel="noopener">
+          <div class="meta-label" data-ar="إنستغرام" data-en="Instagram">إنستغرام</div>
+          <div class="meta-value" dir="ltr">@orchidia.studio</div>
+        </a>
+        <div class="meta">
+          <div class="meta-label" data-ar="خدماتنا" data-en="Services">خدماتنا</div>
+          <div class="meta-value" data-ar="استشارات الأزياء • تأسيس العلامات التجارية" data-en="Fashion Consulting • Brand Creation">استشارات الأزياء • تأسيس العلامات التجارية</div>
+        </div>
+        <div class="meta">
+          <div class="meta-label" data-ar="الموقع" data-en="Location">الموقع</div>
+          <div class="meta-value" data-ar="دبي • الإمارات العربية المتحدة" data-en="Dubai • United Arab Emirates">دبي • الإمارات العربية المتحدة</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <img src="https://raw.githubusercontent.com/Shangomania00/orchidia-studio/main/public/images/logo.png" alt="Orchidia Studio">
+    <p class="display" data-ar="نصنع علامات أزياء فاخرة من الفكرة إلى الإطلاق." data-en="We build premium fashion brands from idea to launch.">نصنع علامات أزياء فاخرة من الفكرة إلى الإطلاق.</p>
+    <div class="small">© 2026 Orchidia Studio — <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span> • Dubai, UAE</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <img id="modalImg" src="" alt="">
+    <div class="modal-caption" id="modalCaption"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const body = document.body;
+  const langBtn = document.getElementById('langBtn');
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  let lang = 'ar';
+
+  function applyLanguage(next) {
+    lang = next;
+    body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    document.documentElement.setAttribute('lang', lang);
+    langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+      el.textContent = el.dataset[lang];
+    });
+
+    document.title = lang === 'ar'
+      ? 'Orchidia Studio | أوركيديا ستوديو'
+      : 'Orchidia Studio | Fashion Brand Creation';
+  }
+
+  langBtn.addEventListener('click', () => applyLanguage(lang === 'ar' ? 'en' : 'ar'));
+
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  const modalCaption = document.getElementById('modalCaption');
+  const modalClose = document.getElementById('modalClose');
+
+  document.querySelectorAll('#gallery figure').forEach(fig => {
+    fig.addEventListener('click', () => {
+      modalImg.src = fig.querySelector('img').src;
+      modalCaption.textContent = lang === 'ar' ? fig.dataset.titleAr : fig.dataset.titleEn;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    body.style.overflow = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  applyLanguage('ar');
+})();
+</script>
+</body>
+</html>
