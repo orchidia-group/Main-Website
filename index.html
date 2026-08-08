@@ -258,7 +258,7 @@
     .contact-box{position:relative;z-index:1;max-width:850px;margin:auto}
     .contact-logo{height:110px;margin:0 auto 20px}
     .contact-meta{
-      margin:38px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+      margin:38px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
       background:white;border:1px solid var(--border);border-radius:26px;padding:18px;box-shadow:var(--shadow)
     }
     .meta{
@@ -271,6 +271,18 @@
     footer img{height:64px;margin:0 auto 13px;background:white;border-radius:15px;padding:7px}
     footer p{color:var(--lavender)}
     footer .small{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.52);font-size:.82rem}
+
+
+    .whatsapp-float{
+      position:fixed;right:22px;bottom:22px;z-index:1500;
+      width:60px;height:60px;border-radius:50%;
+      display:grid;place-items:center;background:#25D366;color:#fff;
+      box-shadow:0 14px 30px rgba(0,0,0,.22);
+      transition:.25s ease;border:3px solid rgba(255,255,255,.95);
+    }
+    body[dir="rtl"] .whatsapp-float{right:auto;left:22px}
+    .whatsapp-float:hover{transform:translateY(-3px) scale(1.05)}
+    .whatsapp-float svg{width:30px;height:30px;fill:currentColor}
 
     /* Modal */
     .modal{
@@ -345,7 +357,7 @@
 
     <div class="nav-actions">
       <button class="lang-btn" id="langBtn" type="button">EN</button>
-      <a class="btn btn-primary" href="https://www.instagram.com/orchidia.studio/" target="_blank" rel="noopener"
+      <a class="btn btn-primary" href="https://wa.me/971557310700?text=Hello%20Orchidia%20Studio%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener"
          data-ar="احجز استشارتك" data-en="Book a Consultation">احجز استشارتك</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
     </div>
@@ -605,11 +617,15 @@
         احجز استشارتك اليوم ودعنا نحوّل فكرتك إلى علامة فاخرة.
       </p>
       <div style="margin-top:26px">
-        <a class="btn btn-primary" href="https://www.instagram.com/orchidia.studio/" target="_blank" rel="noopener"
-           data-ar="ابدأ رحلتك على إنستغرام" data-en="Start Your Journey on Instagram">ابدأ رحلتك على إنستغرام</a>
+        <a class="btn btn-primary" href="https://wa.me/971557310700?text=Hello%20Orchidia%20Studio%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener"
+           data-ar="تواصل معنا عبر واتساب" data-en="Chat With Us on WhatsApp">تواصل معنا عبر واتساب</a>
       </div>
 
       <div class="contact-meta">
+        <a class="meta" href="https://wa.me/971557310700?text=Hello%20Orchidia%20Studio%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">
+          <div class="meta-label" data-ar="واتساب" data-en="WhatsApp">واتساب</div>
+          <div class="meta-value" dir="ltr">+971 55 731 0700</div>
+        </a>
         <a class="meta" href="https://www.instagram.com/orchidia.studio/" target="_blank" rel="noopener">
           <div class="meta-label" data-ar="إنستغرام" data-en="Instagram">إنستغرام</div>
           <div class="meta-value" dir="ltr">@orchidia.studio</div>
@@ -634,6 +650,14 @@
     <div class="small">© 2026 Orchidia Studio — <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span> • Dubai, UAE</div>
   </div>
 </footer>
+
+
+<a class="whatsapp-float" href="https://wa.me/971557310700?text=Hello%20Orchidia%20Studio%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M19.11 17.63c-.27-.14-1.58-.78-1.82-.87-.24-.09-.42-.14-.6.14-.18.27-.69.87-.85 1.05-.16.18-.31.2-.58.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.59-1.5-1.86-.16-.27-.02-.42.12-.55.12-.12.27-.31.4-.47.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.14-.6-1.45-.82-1.98-.22-.52-.44-.45-.6-.46h-.51c-.18 0-.47.07-.71.34-.24.27-.93.91-.93 2.22s.96 2.58 1.09 2.76c.13.18 1.88 2.87 4.56 4.03.64.27 1.13.44 1.52.56.64.2 1.22.17 1.68.1.51-.08 1.58-.65 1.8-1.27.22-.62.22-1.16.16-1.27-.07-.11-.24-.18-.51-.31z"/>
+    <path d="M26.71 5.29A14.86 14.86 0 0 0 16.11.9C7.86.9 1.15 7.61 1.15 15.86c0 2.63.69 5.2 2 7.46L1.02 31.1l7.96-2.09a14.91 14.91 0 0 0 7.13 1.82h.01c8.25 0 14.96-6.71 14.96-14.96 0-3.99-1.55-7.75-4.37-10.58zm-10.6 23.01h-.01a12.4 12.4 0 0 1-6.32-1.73l-.45-.27-4.72 1.24 1.26-4.6-.3-.47a12.39 12.39 0 1 1 10.54 5.83z"/>
+  </svg>
+</a>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="modal-content">
